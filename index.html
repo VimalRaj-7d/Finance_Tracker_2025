@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance Dashboard</title>
+  <style>
+    /* Reset + Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+    body {
+      background: #0d0f1a;
+      color: #f5f5f5;
+      display: flex;
+      height: 100vh;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: #141727;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sidebar h2 {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      color: #8bc6ff;
+    }
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      opacity: 0.85;
+      transition: 0.2s;
+    }
+    .nav a:hover {
+      opacity: 1;
+      color: #fff;
+    }
+    .nav a.active {
+      color: #4dabf7;
+      font-weight: 600;
+    }
+    .sidebar .bottom {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* Main Layout */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 25px;
+      background: #141727;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .search-box input {
+      background: #1c2033;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #fff;
+      outline: none;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .user-info img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+    }
+
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-gap: 20px;
+      overflow-y: auto;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #1a1f34;
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card h3 {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .card p {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /* Charts & Extras */
+    .chart-box, .activity-box {
+      background: #1a1f34;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    canvas {
+      width: 100% !important;
+      height: 220px !important;
+    }
+
+    .activity-box h4 {
+      margin-bottom: 15px;
+    }
+    .transactions, .goals {
+      background: #1a1f34;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .transactions table {
+      width: 100%;
+      font-size: 0.9rem;
+    }
+    .transactions th, .transactions td {
+      padding: 8px 5px;
+      text-align: left;
+    }
+    .transactions th {
+      opacity: 0.7;
+      font-weight: 500;
+    }
+    .goal {
+      margin-bottom: 15px;
+    }
+    .progress {
+      height: 6px;
+      background: #2c3250;
+      border-radius: 4px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #4dabf7, #9775fa);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <h2>FinCheck</h2>
+      <nav class="nav">
+        <a href="#" class="active">🏠 Dashboard</a>
+        <a href="#">💳 Cards</a>
+        <a href="#">📈 Invest</a>
+        <a href="#">📊 Stats</a>
+        <a href="#">📄 Documents</a>
+      </nav>
+    </div>
+    <div class="bottom">
+      ⚙ Settings <br> ❓ Help
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="search-box">
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="user-info">
+        <span>Adaline Horton</span>
+        <img src="https://i.pravatar.cc/50" alt="user">
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div>
+        <!-- Stats Cards -->
+        <div class="cards">
+          <div class="card">
+            <h3>Total Balance</h3>
+            <p>$24,194.00</p>
+          </div>
+          <div class="card">
+            <h3>Total Income</h3>
+            <p>$4,778.52</p>
+          </div>
+          <div class="card">
+            <h3>Total Expenses</h3>
+            <p>$2,103.77</p>
+          </div>
+          <div class="card">
+            <h3>Total Savings</h3>
+            <p>$9,500.63</p>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-box">
+          <h4>Income Trend</h4>
+          <canvas id="incomeChart"></canvas>
+        </div>
+
+        <!-- Transactions -->
+        <div class="transactions">
+          <h4>Recent Transactions</h4>
+          <table>
+            <tr><th>Receiver</th><th>Type</th><th>Date</th><th>Amount</th></tr>
+            <tr><td>Amazon</td><td>Purchase</td><td>15 Jul 2023</td><td>-$824.50</td></tr>
+            <tr><td>Spotify</td><td>Subscription</td><td>14 Jul 2023</td><td>-$15.00</td></tr>
+            <tr><td>Starbucks</td><td>Food</td><td>12 Jul 2023</td><td>-$6.50</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div>
+        <div class="activity-box">
+          <h4>Activity</h4>
+          <canvas id="activityChart"></canvas>
+        </div>
+
+        <div class="goals">
+          <h4>My Goals</h4>
+          <div class="goal">
+            <span>Travel - 50%</span>
+            <div class="progress"><span style="width:50%"></span></div>
+          </div>
+          <div class="goal">
+            <span>Car - 20%</span>
+            <div class="progress"><span style="width:20%"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Line Chart (Income Trend)
+    const ctx1 = document.getElementById('incomeChart');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ["Jan","Feb","Mar","Apr","May","Jun","Jul"],
+        datasets: [{
+          label: 'Income',
+          data: [2000, 3000, 4000, 4653, 3900, 4200, 4780],
+          borderColor: '#4dabf7',
+          backgroundColor: 'rgba(77,171,247,0.2)',
+          tension: 0.3,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { ticks: { color: "#aaa" }, grid: { color: "#333" } },
+                  x: { ticks: { color: "#aaa" }, grid: { color: "#222" } } }
+      }
+    });
+
+    // Doughnut Chart (Activity)
+    const ctx2 = document.getElementById('activityChart');
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['House','Food','Investing','Online Shop','Beauty'],
+        datasets: [{
+          data: [32,25,17,16,10],
+          backgroundColor: ['#4dabf7','#9775fa','#ff6b6b','#ffa94d','#63e6be']
+        }]
+      },
+      options: {
+        plugins: { legend: { labels: { color: "#ccc" } } }
+      }
+    });
+  </script>
+</body>
+</html>
